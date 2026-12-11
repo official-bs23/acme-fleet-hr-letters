@@ -1,0 +1,82 @@
+# Secrets: never commit these. Commit .env.example instead.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# AI tool folders, skills, settings and caches: never commit these.
+# Keep .aidlc/ (AI-DLC rules) and _bmad/ (BMAD) tracked: the paper requires them.
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.codeium/
+.continue/
+.cline/
+.clinerules
+.roo/
+.roomodes
+.kilocode/
+.codex/
+AGENTS.md
+.gemini/
+GEMINI.md
+.kiro/
+.amazonq/
+.junie/
+.aider*
+.copilot/
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/chatmodes/
+.github/agents/
+.opencode/
+.crush/
+.trae/
+.qwen/
+.augment/
+.tabnine/
+.zencoder/
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+.pytest_cache/
+
+# Logs and local files
+*.log
+logs/
+tmp/
+.cache/
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

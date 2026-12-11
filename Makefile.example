@@ -1,0 +1,11 @@
+# Copy this file to Makefile and replace each <...> with your stack's command.
+# The checker runs "make install" and then "make test" on a fresh clone when a
+# Makefile at the repo root has a test target.
+
+.PHONY: install test
+
+install:
+	<install command, for example: npm ci>
+
+test:
+	<command that runs every test and writes a coverage report, for example: npm test -- --coverage>
