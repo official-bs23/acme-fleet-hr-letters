@@ -1,0 +1,115 @@
+# AI-DLC Audit Log
+
+## Initial User Request
+**Timestamp**: 2026-12-11T09:06:23Z
+**User Input**: "This is the project I need to do. So based on our previous findings and 'erp-hr-assessment-guidelines.md' we need to make a perfect workable TODO wisely and carefully. It should include all necessary details, we should not miss or violate any rules and guidelines. Also include the special/specific prompts for spcific works, if needed! And we need to deliver as much as perfect product covering all criteria. If anything missing in the document like, variable/function name, etc. please use the best industry standards on those cases.
+
+If you need any clarification regarding this, please ask. Don't start implementation yet!"
+**Attached brief (complete, as provided)**:
+
+> # HR module · Project question paper
+> 
+> ---
+> 
+> ## Project 3
+> 
+> ### Fleet and HR letters
+> 
+> For: Fleet managers, HR officers and drivers · project-3  
+> 
+> #### The brief
+> 
+> Acme Logistics: 80 trucks, 110 drivers, three client companies, one depot. Last month a truck left with an expired licence and expired insurance; the police stopped it and the client threatened to leave. Warning letters are handwritten, late, sometimes doubled, and English only, though half the drivers read Bangla. The drivers' phone app logs two trips when the signal drops.
+> 
+> The operations director asks for four things: no unsafe trip, reliable trips on a bad network, letter rules HR can change without a release, and no data crossing between client companies.
+> 
+> #### Your task
+> 
+> Build the backend for Acme Logistics: a REST API with a database and a versioned mobile API for drivers. No mobile app.
+> 
+> #### What they ask for
+> 
+> 01 An expired licence, registration or insurance blocks assignment and trip start, in Dhaka time.
+> 02 Trips through a versioned mobile API; a retry never makes a second trip.
+> 03 Every record belongs to one client company, and no company sees another's.
+> 04 HR rules saved as data send a letter once per cool-down, in the driver's language, retried if mail fails.
+> 05 A dry run of any rule, sending nothing.
+> 06 Templates are text and never run as code.
+> 
+> #### How it should feel to use
+> 
+> - The API is the product. Errors a phone can show as they are, one call per screen, Swagger with examples.
+> - Letters correct in both languages; a dry run HR can read and act on.
+> 
+> #### You decide
+> 
+> - What "expires today" means.
+> - How a rule is written, validated and kept from clashing with another.
+> - How long the cool-down is, and what counts as the same letter.
+> Write the choice and the reason in your SRS.
+> 
+> #### Not in scope
+> 
+> A mobile app, GPS tracking, fuel, maintenance, bulk downloads.
+> 
+> Read the detailed spec: file:///Users/bs01616/app/docker/www/bs23/lnd-gh-actions-checker/docs/read.html?doc=modules-hr-projects-project-3-brief
+
+**AI Response**: "Planning only. Produced a project TODO outside the repository; no implementation."
+**Context**: Project brief received (project-3, Fleet and HR letters).
+
+---
+
+## Stack Decision
+**Timestamp**: 2026-12-11T09:13:50Z
+**User Input**: "Chose \"NestJS (TypeScript) + PostgreSQL\" on the decision card asking \"Pick the backend stack you can explain line by line\""
+**AI Response**: "Stack recorded as NestJS (TypeScript) with PostgreSQL."
+**Context**: Pre-workflow decision.
+
+---
+
+## Project Facts
+**Timestamp**: 2026-12-11T09:31:47Z
+**User Input**: "Starter folder: where is it on your computer?
+> Please create a new folder Inside fde folder with proper name
+
+Detailed spec: Not got that yet, can you continue without it!
+
+AI tool: Claude
+
+From the trainer: 8PM, 13 December. Don't know about the checker's machine!"
+**AI Response**: "Proceeding on the brief alone; deadline recorded as 20:00 Dhaka on 13 December; tests must run without Docker."
+**Context**: Pre-workflow facts.
+
+---
+
+## Starter Decision
+**Timestamp**: 2026-12-11T17:38:00Z
+**User Input**: "Rebuild it, but carefully based on the instructions and rules strictly!"
+**AI Response**: "Starter rebuilt from the module instructions with the official AI-DLC rules v1.0.1 and committed as the first commit."
+**Context**: Pre-workflow setup.
+
+---
+
+## Workflow Start
+**Timestamp**: 2026-12-11T17:51:37Z
+**User Input**: "go"
+**AI Response**: "Using AI-DLC, starting the Fleet and HR letters project (project-3) from the brief. Displayed the AI-DLC welcome message; loaded common rules and extension opt-in files (security baseline, resiliency baseline, property-based testing)."
+**Context**: INCEPTION - workflow start.
+
+---
+
+## Workspace Detection
+**Timestamp**: 2026-12-11T17:54:00Z
+**User Input**: "(none; informational stage)"
+**AI Response**: "Workspace Detection complete. Greenfield project: no application source or build files; only the starter templates, the AI-DLC rules in .aidlc/ and BMAD tooling in _bmad/. No reverse engineering needed. Created aidlc-docs/aidlc-state.md. Next: Requirements Analysis."
+**Context**: INCEPTION - Workspace Detection.
+
+---
+
+## Requirements Analysis - Clarifying Questions
+**Timestamp**: 2026-12-11T17:58:00Z
+**User Input**: "(none yet)"
+**AI Response**: "Intent analysis: new project, system-wide backend, complex (multi-tenant data, idempotent mobile writes, rules as data, bilingual letters). Depth: comprehensive. Created aidlc-docs/inception/requirements/requirement-verification-questions.md (26 questions, including the three extension opt-in questions). Recommended options are pre-filled from the decisions agreed on 2026-12-11 and must be confirmed or changed by the learner before requirements are written."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate (awaiting answers).
+
+---
