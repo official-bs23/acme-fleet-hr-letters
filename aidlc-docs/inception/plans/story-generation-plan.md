@@ -110,10 +110,10 @@ X) Other (please describe after [Answer]: tag below)
 
 ## Execution checklist
 
-- [ ] Step 1: Write `personas.md` (BMAD agent: Analyst) with goals, frustrations, context, language and device for each persona
-- [ ] Step 2: Write `epics.md` (BMAD agent: PM) with one epic per brief ask plus a platform epic, each with goal, scope, brief ask and requirement IDs
-- [ ] Step 3: Write `stories.md` (BMAD agent: PM) following INVEST: As a / I want / so that, priority, personas, traceability, Given / When / Then criteria with IDs and test names
-- [ ] Step 4: Include edge-case criteria per Question 5 in every relevant story
-- [ ] Step 5: Map personas to stories (table in `personas.md`)
-- [ ] Step 6: Write `qa-checkpoints.md` (BMAD agent: Dev) with one checkpoint per criterion, passing and failing values, story and test name
-- [ ] Step 7: Verify: at least 5 stories, every brief ask and HR rule covered, every criterion has a test name and a QA checkpoint, no template lines left
+- [x] Step 1: Write `personas.md` (BMAD agent: Analyst) with goals, frustrations, context, language and device for each persona
+- [x] Step 2: Write `epics.md` (BMAD agent: PM) with one epic per brief ask plus a platform epic, each with goal, scope, brief ask and requirement IDs
+- [x] Step 3: Write `stories.md` (BMAD agent: PM) following INVEST: As a / I want / so that, priority, personas, traceability, Given / When / Then criteria with IDs and test names
+- [x] Step 4: Include edge-case criteria per Question 5 in every relevant story
+- [x] Step 5: Map personas to stories (table in `personas.md`)
+- [x] Step 6: Write `qa-checkpoints.md` (BMAD agent: Dev) with one checkpoint per criterion, passing and failing values, story and test name
+- [x] Step 7: Verify: at least 5 stories, every brief ask and HR rule covered, every criterion has a test name and a QA checkpoint, no template lines left
