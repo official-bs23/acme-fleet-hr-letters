@@ -6,22 +6,22 @@ Fill this in, commit it, and send your repo link to the trainer. The trainer cop
 
 | | |
 |---|---|
-| Name | <your name, as it should appear on the scoreboard> |
-| Repo | <https://github.com/owner/name> (public) |
-| Project | <project-1, project-2 or project-3> |
-| Track | <code> |
-| Stack | <your stack, and the folder of each part> |
+| Name | Sazzad |
+| Repo | https://github.com/official-bs23/acme-fleet-hr-letters (public) |
+| Project | project-3 |
+| Track | code |
+| Stack | node (nestjs), one app at the repo root; OpenAPI in docs/api/openapi.yaml |
 
 ## For the learner list
 
 Keep two spaces of indentation. Use `stack` for one app at the repo root, or `parts` for apps in folders.
 
 ```yaml
-  - name: <your name>
-    repo: <owner/name>
-    project: <project-1, project-2 or project-3>
-    track: <code>
-    stack: <one permitted stack name, or replace this line with parts>
+  - name: Sazzad
+    repo: official-bs23/acme-fleet-hr-letters
+    project: project-3
+    track: code
+    stack: node
 ```
 
 ## Permitted stack names (short list)
