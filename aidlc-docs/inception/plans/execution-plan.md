@@ -21,26 +21,26 @@ flowchart TD
     Start(["User Request"])
 
     subgraph INCEPTION["INCEPTION PHASE"]
-        WD["Workspace Detection<br/><b>COMPLETED</b>"]
-        RE["Reverse Engineering<br/><b>SKIP</b>"]
-        RA["Requirements Analysis<br/><b>COMPLETED</b>"]
-        US["User Stories<br/><b>COMPLETED</b>"]
-        WP["Workflow Planning<br/><b>IN PROGRESS</b>"]
-        AD["Application Design<br/><b>EXECUTE</b>"]
-        UG["Units Generation<br/><b>SKIP</b>"]
+        WD["Workspace Detection: COMPLETED"]
+        RE["Reverse Engineering: SKIP"]
+        RA["Requirements Analysis: COMPLETED"]
+        US["User Stories: COMPLETED"]
+        WP["Workflow Planning: IN PROGRESS"]
+        AD["Application Design: EXECUTE"]
+        UG["Units Generation: SKIP"]
     end
 
     subgraph CONSTRUCTION["CONSTRUCTION PHASE"]
-        FD["Functional Design<br/><b>SKIP</b>"]
-        NFRA["NFR Requirements<br/><b>SKIP</b>"]
-        NFRD["NFR Design<br/><b>SKIP</b>"]
-        ID["Infrastructure Design<br/><b>SKIP</b>"]
-        CG["Code Generation<br/>(Planning + Generation)<br/><b>EXECUTE</b>"]
-        BT["Build and Test<br/><b>EXECUTE</b>"]
+        FD["Functional Design: SKIP"]
+        NFRA["NFR Requirements: SKIP"]
+        NFRD["NFR Design: SKIP"]
+        ID["Infrastructure Design: SKIP"]
+        CG["Code Generation, (Planning + Generation): EXECUTE"]
+        BT["Build and Test: EXECUTE"]
     end
 
     subgraph OPERATIONS["OPERATIONS PHASE"]
-        OPS["Operations<br/><b>PLACEHOLDER</b>"]
+        OPS["Operations: PLACEHOLDER"]
     end
 
     Start --> WD

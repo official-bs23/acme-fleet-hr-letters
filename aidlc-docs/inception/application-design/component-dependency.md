@@ -32,10 +32,10 @@ No cycles: pure rule files depend only on `common` types. `mobile` only composes
 
 ```mermaid
 flowchart LR
-    Req["Request"] --> Ctrl["Controller<br/>validate DTO"]
-    Ctrl --> Svc["Service<br/>with caller context"]
-    Svc --> Rules["Pure rules<br/>compliance, working days,<br/>conditions, render"]
-    Svc --> Repo["Tenant repository<br/>adds company_id"]
+    Req["Request"] --> Ctrl["Controller, validate DTO"]
+    Ctrl --> Svc["Service, with caller context"]
+    Svc --> Rules["Pure rules, compliance, working days,, conditions, render"]
+    Svc --> Repo["Tenant repository, adds company_id"]
     Repo --> DB[("PostgreSQL")]
     Svc --> Outbox["Outbox row"]
     Outbox --> DB

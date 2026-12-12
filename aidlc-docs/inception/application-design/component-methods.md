@@ -29,10 +29,10 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 |---|---|---|
 | `AssignmentsService.create(ctx, dto)` | `CreateAssignmentDto` | `Assignment` |
 | `AssignmentsService.cancel(ctx, id)` | `string` | `Assignment` |
-| `AssignmentsService.list(ctx, query)` | `ListAssignmentsQuery` | `Page<Assignment>` |
+| `AssignmentsService.list(ctx, query)` | `ListAssignmentsQuery` | `paged Assignment list` |
 | `TripsService.start(ctx, dto)` | `StartTripDto` | `Trip` |
 | `TripsService.complete(ctx, tripId)` | `string` | `Trip` |
-| `TripsService.list(ctx, query)` | `ListTripsQuery` | `Page<Trip>` |
+| `TripsService.list(ctx, query)` | `ListTripsQuery` | `paged Trip list` |
 | `MobileService.home(ctx)` | none | `HomeScreen` |
 
 ## idempotency
@@ -47,7 +47,7 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 | Method | Input | Output |
 |---|---|---|
 | `validateTemplate(template)` (pure) | `TemplateInput` | `FieldError[]` |
-| `renderTemplate(text, values)` (pure) | `string, Record<Placeholder, string>` | `string` |
+| `renderTemplate(text, values)` (pure) | `string, placeholder-to-string map` | `string` |
 | `formatLetterDate(date, language)` (pure) | `IsoDate, Language` | `string` |
 | `LetterTemplatesService.create / update / preview(ctx, ...)` | DTOs | `LetterTemplate` / `Preview` |
 
@@ -67,7 +67,7 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 
 | Method | Input | Output |
 |---|---|---|
-| `LettersService.list / get / markRead / retry(ctx, ...)` | ids, query | `Letter` / `Page<Letter>` |
+| `LettersService.list / get / markRead / retry(ctx, ...)` | ids, query | `Letter` / `paged Letter list` |
 | `LettersService.printHtml(ctx, id)` | `string` | `string` (HTML) |
 | `nextAttemptAt(attempts, now)` (pure) | `number, Date` | `Date \| null` |
 | `MailOutboxWorker.processDue()` | none | `{ sent, failed, retried }` |
