@@ -74,11 +74,11 @@ X) Other (please describe after [Answer]: tag below)
 
 ## Execution checklist
 
-- [ ] Write `components.md`: each component's purpose, responsibilities and interfaces
-- [ ] Write `component-methods.md`: method signatures with inputs and outputs
-- [ ] Write `services.md`: service definitions and orchestration
-- [ ] Write `component-dependency.md`: dependency matrix, communication patterns and data flow
-- [ ] Write `architecture.md`: Mermaid flowchart of the parts and how they talk
-- [ ] Write `data-model.md`: Mermaid erDiagram of every table, key and link
-- [ ] Write `application-design.md` consolidating the above
-- [ ] Validate Mermaid syntax and design consistency with the SRS and stories
+- [x] Write `components.md`: each component's purpose, responsibilities and interfaces
+- [x] Write `component-methods.md`: method signatures with inputs and outputs
+- [x] Write `services.md`: service definitions and orchestration
+- [x] Write `component-dependency.md`: dependency matrix, communication patterns and data flow
+- [x] Write `architecture.md`: Mermaid flowchart of the parts and how they talk
+- [x] Write `data-model.md`: Mermaid erDiagram of every table, key and link
+- [x] Write `application-design.md` consolidating the above
+- [x] Validate Mermaid syntax and design consistency with the SRS and stories

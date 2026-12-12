@@ -4,7 +4,7 @@
 - **Project**: Fleet and HR letters (HR module, project-3) for Acme Logistics
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T17:51:37Z
-- **Current Stage**: INCEPTION - Application Design (plan awaiting answers)
+- **Current Stage**: INCEPTION - Application Design (awaiting approval)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -30,7 +30,7 @@
 - [x] Requirements Analysis (approved 2026-12-11T18:02:13Z)
 - [x] User Stories (approved 2026-12-12T17:09:33Z)
 - [x] Workflow Planning (approved 2026-12-12T17:10:36Z)
-- [ ] Application Design (in progress: design plan awaiting answers)
+- [ ] Application Design (plan approved 2026-12-12T17:11:06Z; artifacts generated; awaiting approval)
 - [x] Units Generation (SKIPPED: one deployable unit, acme-api)
 
 ### 🟢 CONSTRUCTION PHASE
