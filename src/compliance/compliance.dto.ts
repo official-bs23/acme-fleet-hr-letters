@@ -10,5 +10,5 @@ export class ExpiringQuery extends PageQueryDto {
   @IsInt()
   @Min(1)
   @Max(365)
-  within_days = 30;
+  within_days: number = 30;
 }

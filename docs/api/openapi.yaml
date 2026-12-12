@@ -1,0 +1,4724 @@
+openapi: 3.0.0
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: AuthController_login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginDto"
+            examples:
+              example:
+                value:
+                  email: manager@dhaka-movers.example
+                  password: a-long-pass-phrase
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
+                token_type: Bearer
+                expires_in: 900
+                refresh_token: k3Jd9xQm2...opaque
+                refresh_expires_at: 2026-12-20T03:00:00.000Z
+        "401":
+          description: INVALID_CREDENTIALS
+          content:
+            application/problem+json:
+              examples:
+                INVALID_CREDENTIALS:
+                  value:
+                    type: https://acme-logistics.example/problems/invalid-credentials
+                    title: Email or password is wrong.
+                    status: 401
+                    code: INVALID_CREDENTIALS
+                    message: Email or password is wrong.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: email
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "429":
+          description: TOO_MANY_REQUESTS
+          content:
+            application/problem+json:
+              examples:
+                TOO_MANY_REQUESTS:
+                  value:
+                    type: https://acme-logistics.example/problems/too-many-requests
+                    title: Too many attempts. Please wait a minute and try again.
+                    status: 429
+                    code: TOO_MANY_REQUESTS
+                    message: Too many attempts. Please wait a minute and try again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Sign in with email and password
+      tags:
+        - Auth
+  /api/v1/auth/refresh:
+    post:
+      operationId: AuthController_refresh
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDto"
+            examples:
+              example:
+                value:
+                  refresh_token: k3Jd9xQm2...opaque
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example.signature
+                token_type: Bearer
+                expires_in: 900
+                refresh_token: k3Jd9xQm2...opaque
+                refresh_expires_at: 2026-12-20T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: refresh_token
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      summary: Swap a refresh token for a new token pair (the old one stops working)
+      tags:
+        - Auth
+  /api/v1/auth/logout:
+    post:
+      operationId: AuthController_logout
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshDto"
+            examples:
+              example:
+                value:
+                  refresh_token: k3Jd9xQm2...opaque
+      responses:
+        "204":
+          description: Signed out
+          content:
+            application/json:
+              example: null
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: refresh_token
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Sign out: the refresh token is revoked"
+      tags:
+        - Auth
+  /api/v1/auth/me:
+    get:
+      operationId: AuthController_me
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000001
+                company_id: 01938f2e-0000-7000-8000-000000000002
+                role: fleet_manager
+                preferred_language: en
+                driver_id: null
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Who am I
+      tags:
+        - Auth
+  /api/v1/drivers:
+    get:
+      operationId: DriversController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: q
+          required: false
+          in: query
+          description: Search English or Bangla name, or licence number
+          schema:
+            example: করিম
+            type: string
+        - name: preferred_language
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - en
+              - bn
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000011
+                    full_name: Abdul Karim
+                    full_name_bn: আবদুল করিম
+                    email: abdul.karim@dhaka-movers.example
+                    phone: "+8801711000001"
+                    licence_number: DK-0123456789
+                    licence_expires_on: 2027-06-30
+                    preferred_language: bn
+                    has_app_access: true
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: sort
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List drivers (paged; search English or Bangla names with q)
+      tags:
+        - Drivers
+    post:
+      operationId: DriversController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDriverDto"
+            examples:
+              example:
+                value:
+                  full_name: Abdul Karim
+                  full_name_bn: আবদুল করিম
+                  email: abdul.karim@dhaka-movers.example
+                  phone: "+8801711000001"
+                  licence_number: DK-0123456789
+                  licence_expires_on: 2027-06-30
+                  preferred_language: bn
+                  password: a-long-pass-phrase
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                full_name: Abdul Karim
+                full_name_bn: আবদুল করিম
+                email: abdul.karim@dhaka-movers.example
+                phone: "+8801711000001"
+                licence_number: DK-0123456789
+                licence_expires_on: 2027-06-30
+                preferred_language: bn
+                has_app_access: true
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-logistics.example/problems/duplicate
+                    title: This already exists.
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors:
+                      - field: licence_number
+                        code: ALREADY_EXISTS
+                        message: This value is already in use.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: full_name
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Add a driver, optionally with a mobile app sign-in
+      tags:
+        - Drivers
+  /api/v1/drivers/{id}:
+    get:
+      operationId: DriversController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                full_name: Abdul Karim
+                full_name_bn: আবদুল করিম
+                email: abdul.karim@dhaka-movers.example
+                phone: "+8801711000001"
+                licence_number: DK-0123456789
+                licence_expires_on: 2027-06-30
+                preferred_language: bn
+                has_app_access: true
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one driver
+      tags:
+        - Drivers
+    patch:
+      operationId: DriversController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDriverDto"
+            examples:
+              example:
+                value:
+                  licence_expires_on: 2028-06-30
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000011
+                full_name: Abdul Karim
+                full_name_bn: আবদুল করিম
+                email: abdul.karim@dhaka-movers.example
+                phone: "+8801711000001"
+                licence_number: DK-0123456789
+                licence_expires_on: 2027-06-30
+                preferred_language: bn
+                has_app_access: true
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-logistics.example/problems/duplicate
+                    title: This already exists.
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors:
+                      - field: email
+                        code: ALREADY_EXISTS
+                        message: This value is already in use.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: licence_expires_on
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Change a driver (for example a renewed licence)
+      tags:
+        - Drivers
+  /api/v1/trucks:
+    get:
+      operationId: TrucksController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: q
+          required: false
+          in: query
+          description: Search the registration number
+          schema:
+            example: TA-11
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - active
+              - retired
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000021
+                    registration_number: DHAKA-METRO-TA-11-2345
+                    registration_expires_on: 2027-03-31
+                    insurance_expires_on: 2027-01-15
+                    status: active
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: per_page
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List trucks (paged, searchable by registration number)
+      tags:
+        - Trucks
+    post:
+      operationId: TrucksController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTruckDto"
+            examples:
+              example:
+                value:
+                  registration_number: DHAKA-METRO-TA-11-2345
+                  registration_expires_on: 2027-03-31
+                  insurance_expires_on: 2027-01-15
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000021
+                registration_number: DHAKA-METRO-TA-11-2345
+                registration_expires_on: 2027-03-31
+                insurance_expires_on: 2027-01-15
+                status: active
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-logistics.example/problems/duplicate
+                    title: This already exists.
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors:
+                      - field: registration_number
+                        code: ALREADY_EXISTS
+                        message: This value is already in use.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: insurance_expires_on
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Add a truck with its registration and insurance expiry dates
+      tags:
+        - Trucks
+  /api/v1/trucks/{id}:
+    get:
+      operationId: TrucksController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000021
+                registration_number: DHAKA-METRO-TA-11-2345
+                registration_expires_on: 2027-03-31
+                insurance_expires_on: 2027-01-15
+                status: active
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one truck
+      tags:
+        - Trucks
+    patch:
+      operationId: TrucksController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTruckDto"
+            examples:
+              example:
+                value:
+                  insurance_expires_on: 2028-01-15
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000021
+                registration_number: DHAKA-METRO-TA-11-2345
+                registration_expires_on: 2027-03-31
+                insurance_expires_on: 2027-01-15
+                status: active
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-logistics.example/problems/duplicate
+                    title: This already exists.
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors:
+                      - field: registration_number
+                        code: ALREADY_EXISTS
+                        message: This value is already in use.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: status
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Change a truck (for example renewed insurance)
+      tags:
+        - Trucks
+  /api/v1/compliance/expiring:
+    get:
+      operationId: ComplianceController_expiring
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: within_days
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 365
+            default: 30
+            example: 30
+            type: number
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - type: insurance
+                    driver_id: null
+                    truck_id: 01938f2e-0000-7000-8000-000000000021
+                    label: DHAKA-METRO-TA-11-2345
+                    expires_on: 2026-12-20
+                    status: expiring
+                    days_left: 7
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: within_days
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Documents that are expired or expire within within_days (Dhaka dates)
+      tags:
+        - Compliance
+  /api/v1/assignments:
+    get:
+      operationId: AssignmentsController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: driver_id
+          required: false
+          in: query
+          schema:
+            format: uuid
+            type: string
+        - name: truck_id
+          required: false
+          in: query
+          schema:
+            format: uuid
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - active
+              - cancelled
+              - ended
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000031
+                    driver_id: 01938f2e-0000-7000-8000-000000000011
+                    truck_id: 01938f2e-0000-7000-8000-000000000021
+                    starts_on: 2026-12-13
+                    ends_on: 2026-12-17
+                    status: active
+                    assigned_by: 01938f2e-0000-7000-8000-000000000001
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: status
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List assignments (paged)
+      tags:
+        - Assignments
+    post:
+      operationId: AssignmentsController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAssignmentDto"
+            examples:
+              example:
+                value:
+                  driver_id: 01938f2e-0000-7000-8000-000000000011
+                  truck_id: 01938f2e-0000-7000-8000-000000000021
+                  starts_on: 2026-12-13
+                  ends_on: 2026-12-17
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                starts_on: 2026-12-13
+                ends_on: 2026-12-17
+                status: active
+                assigned_by: 01938f2e-0000-7000-8000-000000000001
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DOCUMENT_EXPIRED or ASSIGNMENT_OVERLAP
+          content:
+            application/problem+json:
+              examples:
+                DOCUMENT_EXPIRED:
+                  value:
+                    type: https://acme-logistics.example/problems/document-expired
+                    title: "Not allowed: a document has expired."
+                    status: 409
+                    code: DOCUMENT_EXPIRED
+                    message: "Not allowed: a document has expired."
+                    errors:
+                      - field: licence
+                        code: EXPIRED
+                        message: This document has expired.
+                        meta:
+                          expires_on: 2026-12-12
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                ASSIGNMENT_OVERLAP:
+                  value:
+                    type: https://acme-logistics.example/problems/assignment-overlap
+                    title: This driver or truck already has an assignment on these dates.
+                    status: 409
+                    code: ASSIGNMENT_OVERLAP
+                    message: This driver or truck already has an assignment on these dates.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: ends_on
+                        code: END_BEFORE_START
+                        message: The end date is before the start date.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Assign a driver to a truck for a date range (refused if a document is or will be expired)
+      tags:
+        - Assignments
+  /api/v1/assignments/{id}:
+    get:
+      operationId: AssignmentsController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                starts_on: 2026-12-13
+                ends_on: 2026-12-17
+                status: active
+                assigned_by: 01938f2e-0000-7000-8000-000000000001
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one assignment
+      tags:
+        - Assignments
+  /api/v1/assignments/{id}/cancel:
+    post:
+      operationId: AssignmentsController_cancel
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                starts_on: 2026-12-13
+                ends_on: 2026-12-17
+                status: cancelled
+                assigned_by: 01938f2e-0000-7000-8000-000000000001
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: ASSIGNMENT_NOT_ACTIVE
+          content:
+            application/problem+json:
+              examples:
+                ASSIGNMENT_NOT_ACTIVE:
+                  value:
+                    type: https://acme-logistics.example/problems/assignment-not-active
+                    title: This assignment is not active.
+                    status: 409
+                    code: ASSIGNMENT_NOT_ACTIVE
+                    message: This assignment is not active.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Cancel an active assignment
+      tags:
+        - Assignments
+  /api/v1/trips:
+    get:
+      operationId: TripsController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - in_progress
+              - completed
+              - cancelled
+        - name: driver_id
+          required: false
+          in: query
+          schema:
+            format: uuid
+            type: string
+        - name: truck_id
+          required: false
+          in: query
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000041
+                    assignment_id: 01938f2e-0000-7000-8000-000000000031
+                    driver_id: 01938f2e-0000-7000-8000-000000000011
+                    truck_id: 01938f2e-0000-7000-8000-000000000021
+                    origin: Chattogram Port
+                    destination: Tejgaon, Dhaka
+                    status: in_progress
+                    started_at: 2026-12-13T03:00:00.000Z
+                    completed_at: null
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: driver_id
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List trips (paged, newest first)
+      tags:
+        - Trips
+  /api/v1/trips/{id}:
+    get:
+      operationId: TripsController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                assignment_id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                origin: Chattogram Port
+                destination: Tejgaon, Dhaka
+                status: in_progress
+                started_at: 2026-12-13T03:00:00.000Z
+                completed_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one trip
+      tags:
+        - Trips
+  /api/mobile/v1/home:
+    get:
+      operationId: MobileController_home
+      parameters: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                today: 2026-12-13
+                profile:
+                  id: 01938f2e-0000-7000-8000-000000000011
+                  full_name: Abdul Karim
+                  full_name_bn: আবদুল করিম
+                  licence_number: DK-0123456789
+                  preferred_language: bn
+                documents:
+                  licence:
+                    expires_on: 2027-06-30
+                    status: valid
+                    days_left: 199
+                assignment:
+                  id: 01938f2e-0000-7000-8000-000000000031
+                  starts_on: 2026-12-13
+                  ends_on: 2026-12-17
+                  truck:
+                    id: 01938f2e-0000-7000-8000-000000000021
+                    registration_number: DHAKA-METRO-TA-11-2345
+                    documents:
+                      registration:
+                        expires_on: 2027-03-31
+                        status: valid
+                        days_left: 108
+                      insurance:
+                        expires_on: 2026-12-20
+                        status: expiring
+                        days_left: 7
+                current_trip:
+                  id: 01938f2e-0000-7000-8000-000000000041
+                  assignment_id: 01938f2e-0000-7000-8000-000000000031
+                  driver_id: 01938f2e-0000-7000-8000-000000000011
+                  truck_id: 01938f2e-0000-7000-8000-000000000021
+                  origin: Chattogram Port
+                  destination: Tejgaon, Dhaka
+                  status: in_progress
+                  started_at: 2026-12-13T03:00:00.000Z
+                  completed_at: null
+                  created_at: 2026-12-13T03:00:00.000Z
+                  updated_at: 2026-12-13T03:00:00.000Z
+                unread_letters: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Home screen in one call: profile, document status, assignment, trip in progress, unread letters"
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/trips:
+    get:
+      operationId: MobileController_myTrips
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - in_progress
+              - completed
+              - cancelled
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000041
+                    assignment_id: 01938f2e-0000-7000-8000-000000000031
+                    driver_id: 01938f2e-0000-7000-8000-000000000011
+                    truck_id: 01938f2e-0000-7000-8000-000000000021
+                    origin: Chattogram Port
+                    destination: Tejgaon, Dhaka
+                    status: in_progress
+                    started_at: 2026-12-13T03:00:00.000Z
+                    completed_at: null
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: per_page
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: My trips, newest first (paged)
+      tags:
+        - Mobile v1 (drivers)
+    post:
+      operationId: MobileController_startTrip
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: A UUID made once per user action and sent again unchanged on every retry.
+          required: true
+          schema:
+            type: string
+            example: 6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartTripDto"
+            examples:
+              example:
+                value:
+                  origin: Chattogram Port
+                  destination: Tejgaon, Dhaka
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                assignment_id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                origin: Chattogram Port
+                destination: Tejgaon, Dhaka
+                status: in_progress
+                started_at: 2026-12-13T03:00:00.000Z
+                completed_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DOCUMENT_EXPIRED or NO_ACTIVE_ASSIGNMENT or TRIP_ALREADY_IN_PROGRESS or IDEMPOTENCY_KEY_REUSED or REQUEST_IN_PROGRESS
+          content:
+            application/problem+json:
+              examples:
+                DOCUMENT_EXPIRED:
+                  value:
+                    type: https://acme-logistics.example/problems/document-expired
+                    title: "Not allowed: a document has expired."
+                    status: 409
+                    code: DOCUMENT_EXPIRED
+                    message: "Not allowed: a document has expired."
+                    errors:
+                      - field: insurance
+                        code: EXPIRED
+                        message: This document has expired.
+                        meta:
+                          expires_on: 2026-12-12
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                NO_ACTIVE_ASSIGNMENT:
+                  value:
+                    type: https://acme-logistics.example/problems/no-active-assignment
+                    title: You have no truck assigned for today.
+                    status: 409
+                    code: NO_ACTIVE_ASSIGNMENT
+                    message: You have no truck assigned for today.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                TRIP_ALREADY_IN_PROGRESS:
+                  value:
+                    type: https://acme-logistics.example/problems/trip-already-in-progress
+                    title: A trip is already in progress.
+                    status: 409
+                    code: TRIP_ALREADY_IN_PROGRESS
+                    message: A trip is already in progress.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                IDEMPOTENCY_KEY_REUSED:
+                  value:
+                    type: https://acme-logistics.example/problems/idempotency-key-reused
+                    title: This request key was already used for a different request.
+                    status: 409
+                    code: IDEMPOTENCY_KEY_REUSED
+                    message: This request key was already used for a different request.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                REQUEST_IN_PROGRESS:
+                  value:
+                    type: https://acme-logistics.example/problems/request-in-progress
+                    title: Your earlier request is still being processed. Try again shortly.
+                    status: 409
+                    code: REQUEST_IN_PROGRESS
+                    message: Your earlier request is still being processed. Try again shortly.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: Idempotency-Key
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Start a trip on today's assignment (refused if a document has expired, Dhaka time)
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/trips/{id}:
+    get:
+      operationId: MobileController_myTrip
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                assignment_id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                origin: Chattogram Port
+                destination: Tejgaon, Dhaka
+                status: in_progress
+                started_at: 2026-12-13T03:00:00.000Z
+                completed_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: One of my trips
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/trips/{id}/complete:
+    post:
+      operationId: MobileController_completeTrip
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          description: A UUID made once per user action and sent again unchanged on every retry.
+          required: true
+          schema:
+            type: string
+            example: 6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000041
+                assignment_id: 01938f2e-0000-7000-8000-000000000031
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                truck_id: 01938f2e-0000-7000-8000-000000000021
+                origin: Chattogram Port
+                destination: Tejgaon, Dhaka
+                status: completed
+                started_at: 2026-12-13T03:00:00.000Z
+                completed_at: 2026-12-13T09:30:00.000Z
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: TRIP_NOT_IN_PROGRESS or IDEMPOTENCY_KEY_REUSED or REQUEST_IN_PROGRESS
+          content:
+            application/problem+json:
+              examples:
+                TRIP_NOT_IN_PROGRESS:
+                  value:
+                    type: https://acme-logistics.example/problems/trip-not-in-progress
+                    title: This trip is not in progress.
+                    status: 409
+                    code: TRIP_NOT_IN_PROGRESS
+                    message: This trip is not in progress.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                IDEMPOTENCY_KEY_REUSED:
+                  value:
+                    type: https://acme-logistics.example/problems/idempotency-key-reused
+                    title: This request key was already used for a different request.
+                    status: 409
+                    code: IDEMPOTENCY_KEY_REUSED
+                    message: This request key was already used for a different request.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                REQUEST_IN_PROGRESS:
+                  value:
+                    type: https://acme-logistics.example/problems/request-in-progress
+                    title: Your earlier request is still being processed. Try again shortly.
+                    status: 409
+                    code: REQUEST_IN_PROGRESS
+                    message: Your earlier request is still being processed. Try again shortly.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: Idempotency-Key
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Complete my trip in progress
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/letters:
+    get:
+      operationId: MobileController_myLetters
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000071
+                    letter_type: licence_expiry_warning
+                    language: bn
+                    subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                    body: |-
+                      প্রিয় আবদুল করিম,
+                      আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                    read: false
+                    read_at: null
+                    created_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: page
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: My letters, newest first, with read state (paged)
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/letters/{id}:
+    get:
+      operationId: MobileController_myLetter
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000071
+                letter_type: licence_expiry_warning
+                language: bn
+                subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                body: |-
+                  প্রিয় আবদুল করিম,
+                  আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                read: false
+                read_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: One of my letters
+      tags:
+        - Mobile v1 (drivers)
+  /api/mobile/v1/letters/{id}/read:
+    post:
+      operationId: MobileController_readLetter
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          description: A UUID made once per user action and sent again unchanged on every retry.
+          required: true
+          schema:
+            type: string
+            example: 6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000071
+                letter_type: licence_expiry_warning
+                language: bn
+                subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                body: |-
+                  প্রিয় আবদুল করিম,
+                  আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                read: true
+                read_at: 2026-12-13T04:00:00.000Z
+                created_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: IDEMPOTENCY_KEY_REUSED or REQUEST_IN_PROGRESS
+          content:
+            application/problem+json:
+              examples:
+                IDEMPOTENCY_KEY_REUSED:
+                  value:
+                    type: https://acme-logistics.example/problems/idempotency-key-reused
+                    title: This request key was already used for a different request.
+                    status: 409
+                    code: IDEMPOTENCY_KEY_REUSED
+                    message: This request key was already used for a different request.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+                REQUEST_IN_PROGRESS:
+                  value:
+                    type: https://acme-logistics.example/problems/request-in-progress
+                    title: Your earlier request is still being processed. Try again shortly.
+                    status: 409
+                    code: REQUEST_IN_PROGRESS
+                    message: Your earlier request is still being processed. Try again shortly.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: Idempotency-Key
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Mark my letter read (the first read time is kept)
+      tags:
+        - Mobile v1 (drivers)
+  /api/v1/letter-templates:
+    get:
+      operationId: LetterTemplatesController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000051
+                    code: licence-expiry-warning
+                    letter_type: licence_expiry_warning
+                    subject_en: Your driving licence expires on {{document.expires_on}}
+                    body_en: |-
+                      Dear {{driver.full_name}},
+                      Your licence {{driver.licence_number}} expires on {{document.expires_on}}.
+                    subject_bn: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+                    body_bn: |-
+                      প্রিয় {{driver.full_name}},
+                      আপনার লাইসেন্স {{driver.licence_number}} এর মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+                    version: 1
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: page
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List letter templates (paged)
+      tags:
+        - Letter templates
+    post:
+      operationId: LetterTemplatesController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLetterTemplateDto"
+            examples:
+              example:
+                value:
+                  code: licence-expiry-warning
+                  letter_type: licence_expiry_warning
+                  subject_en: Your driving licence expires on {{document.expires_on}}
+                  body_en: |-
+                    Dear {{driver.full_name}},
+                    Your licence {{driver.licence_number}} expires on {{document.expires_on}}.
+                  subject_bn: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+                  body_bn: |-
+                    প্রিয় {{driver.full_name}},
+                    আপনার লাইসেন্স {{driver.licence_number}} এর মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000051
+                code: licence-expiry-warning
+                letter_type: licence_expiry_warning
+                subject_en: Your driving licence expires on {{document.expires_on}}
+                body_en: |-
+                  Dear {{driver.full_name}},
+                  Your licence {{driver.licence_number}} expires on {{document.expires_on}}.
+                subject_bn: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+                body_bn: |-
+                  প্রিয় {{driver.full_name}},
+                  আপনার লাইসেন্স {{driver.licence_number}} এর মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: DUPLICATE
+          content:
+            application/problem+json:
+              examples:
+                DUPLICATE:
+                  value:
+                    type: https://acme-logistics.example/problems/duplicate
+                    title: This already exists.
+                    status: 409
+                    code: DUPLICATE
+                    message: This already exists.
+                    errors:
+                      - field: code
+                        code: ALREADY_EXISTS
+                        message: This value is already in use.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: body_en
+                        code: UNKNOWN_PLACEHOLDER
+                        message: This placeholder is not available.
+                        meta:
+                          placeholder: driver.salary
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Add a template: plain text in English and Bangla, with whitelisted {{placeholders}}"
+      tags:
+        - Letter templates
+  /api/v1/letter-templates/{id}:
+    get:
+      operationId: LetterTemplatesController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000051
+                code: licence-expiry-warning
+                letter_type: licence_expiry_warning
+                subject_en: Your driving licence expires on {{document.expires_on}}
+                body_en: |-
+                  Dear {{driver.full_name}},
+                  Your licence {{driver.licence_number}} expires on {{document.expires_on}}.
+                subject_bn: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+                body_bn: |-
+                  প্রিয় {{driver.full_name}},
+                  আপনার লাইসেন্স {{driver.licence_number}} এর মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one template
+      tags:
+        - Letter templates
+    patch:
+      operationId: LetterTemplatesController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLetterTemplateDto"
+            examples:
+              example:
+                value:
+                  subject_en: "Reminder: licence expiry on {{document.expires_on}}"
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000051
+                code: licence-expiry-warning
+                letter_type: licence_expiry_warning
+                subject_en: Your driving licence expires on {{document.expires_on}}
+                body_en: |-
+                  Dear {{driver.full_name}},
+                  Your licence {{driver.licence_number}} expires on {{document.expires_on}}.
+                subject_bn: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+                body_bn: |-
+                  প্রিয় {{driver.full_name}},
+                  আপনার লাইসেন্স {{driver.licence_number}} এর মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+                version: 2
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: subject_bn
+                        code: REQUIRED
+                        message: This field is required.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Change a template (makes a new version; issued letters do not change)
+      tags:
+        - Letter templates
+  /api/v1/letter-templates/{id}/preview:
+    post:
+      operationId: LetterTemplatesController_preview
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreviewTemplateDto"
+            examples:
+              example:
+                value:
+                  values:
+                    driver.full_name: Rahim Uddin
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                en:
+                  subject: Your driving licence expires on 13 December 2026
+                  body: Dear Rahim Uddin, ...
+                bn:
+                  subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                  body: প্রিয় Rahim Uddin, ...
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: values.document.expires_on
+                        code: INVALID
+                        message: This value is not valid.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Preview a template in both languages with sample values (nothing is saved)
+      tags:
+        - Letter templates
+  /api/v1/letter-rules:
+    get:
+      operationId: LetterRulesController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: trigger
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - driver_licence_expiry
+              - truck_registration_expiry
+              - truck_insurance_expiry
+              - blocked_attempts
+        - name: is_active
+          required: false
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000061
+                    name: Licence expires within 30 days
+                    letter_type: licence_expiry_warning
+                    trigger: driver_licence_expiry
+                    conditions:
+                      all:
+                        - fact: days_until_expiry
+                          op: lte
+                          value: 30
+                    template_id: 01938f2e-0000-7000-8000-000000000051
+                    cooldown_working_days: 5
+                    is_active: false
+                    version: 1
+                    created_at: 2026-12-13T03:00:00.000Z
+                    updated_at: 2026-12-13T03:00:00.000Z
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: trigger
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List letter rules (paged)
+      tags:
+        - Letter rules
+    post:
+      operationId: LetterRulesController_create
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLetterRuleDto"
+            examples:
+              example:
+                value:
+                  name: Licence expires within 30 days
+                  letter_type: licence_expiry_warning
+                  trigger: driver_licence_expiry
+                  conditions:
+                    all:
+                      - fact: days_until_expiry
+                        op: lte
+                        value: 30
+                  template_id: 01938f2e-0000-7000-8000-000000000051
+                  cooldown_working_days: 5
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000061
+                name: Licence expires within 30 days
+                letter_type: licence_expiry_warning
+                trigger: driver_licence_expiry
+                conditions:
+                  all:
+                    - fact: days_until_expiry
+                      op: lte
+                      value: 30
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                cooldown_working_days: 5
+                is_active: false
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: conditions.all[0].fact
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                        meta:
+                          trigger: driver_licence_expiry
+                      - field: cooldown_working_days
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Add a rule (saved inactive)
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/dry-run:
+    post:
+      operationId: LetterRulesController_dryRunUnsaved
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLetterRuleDto"
+            examples:
+              example:
+                value:
+                  name: Licence expires within 30 days
+                  letter_type: licence_expiry_warning
+                  trigger: driver_licence_expiry
+                  conditions:
+                    all:
+                      - fact: days_until_expiry
+                        op: lte
+                        value: 30
+                  template_id: 01938f2e-0000-7000-8000-000000000051
+                  cooldown_working_days: 5
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                rule_id: null
+                mode: dry_run
+                run_date: 2026-12-13
+                totals:
+                  evaluated: 2
+                  would_send: 1
+                  sent: 0
+                  skipped_cooldown: 1
+                  not_matched: 0
+                items:
+                  - driver_id: 01938f2e-0000-7000-8000-000000000011
+                    driver_name: Abdul Karim
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000011
+                    decision: would_send
+                    reason: "Matched: licence DK-0123456789 expires on 2026-12-23 (in 10 days)."
+                    facts:
+                      days_until_expiry: 10
+                      is_expired: false
+                      driver_language: bn
+                    language: bn
+                    preview:
+                      subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                      body: |-
+                        প্রিয় আবদুল করিম,
+                        আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                  - driver_id: 01938f2e-0000-7000-8000-000000000012
+                    driver_name: Rahim Uddin
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000012
+                    decision: skipped_cooldown
+                    reason: Matched (licence DK-0987654321 expires on 2026-12-20 (in 7 days)), but the same letter was sent recently; the cool-down ends on 2026-12-15.
+                    facts:
+                      days_until_expiry: 7
+                      is_expired: false
+                      driver_language: en
+                    language: en
+                    cooldown_ends_on: 2026-12-15
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: conditions.all[0].fact
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                        meta:
+                          trigger: driver_licence_expiry
+                      - field: cooldown_working_days
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Dry-run an unsaved rule: who would get which letter and why (nothing is saved or sent)"
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/{id}:
+    get:
+      operationId: LetterRulesController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000061
+                name: Licence expires within 30 days
+                letter_type: licence_expiry_warning
+                trigger: driver_licence_expiry
+                conditions:
+                  all:
+                    - fact: days_until_expiry
+                      op: lte
+                      value: 30
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                cooldown_working_days: 5
+                is_active: false
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one rule
+      tags:
+        - Letter rules
+    patch:
+      operationId: LetterRulesController_update
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateLetterRuleDto"
+            examples:
+              example:
+                value:
+                  conditions:
+                    all:
+                      - fact: days_until_expiry
+                        op: lte
+                        value: 14
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000061
+                name: Licence expires within 30 days
+                letter_type: licence_expiry_warning
+                trigger: driver_licence_expiry
+                conditions:
+                  all:
+                    - fact: days_until_expiry
+                      op: lte
+                      value: 30
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                cooldown_working_days: 5
+                is_active: false
+                version: 2
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: RULE_CONFLICT
+          content:
+            application/problem+json:
+              examples:
+                RULE_CONFLICT:
+                  value:
+                    type: https://acme-logistics.example/problems/rule-conflict
+                    title: Another active rule already sends this letter for the same reason.
+                    status: 409
+                    code: RULE_CONFLICT
+                    message: Another active rule already sends this letter for the same reason.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: conditions.all[0].fact
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                        meta:
+                          trigger: driver_licence_expiry
+                      - field: cooldown_working_days
+                        code: OUT_OF_RANGE
+                        message: This value is out of range.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Change a rule (used from the next run)
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/{id}/activate:
+    post:
+      operationId: LetterRulesController_activate
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000061
+                name: Licence expires within 30 days
+                letter_type: licence_expiry_warning
+                trigger: driver_licence_expiry
+                conditions:
+                  all:
+                    - fact: days_until_expiry
+                      op: lte
+                      value: 30
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                cooldown_working_days: 5
+                is_active: true
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: RULE_CONFLICT
+          content:
+            application/problem+json:
+              examples:
+                RULE_CONFLICT:
+                  value:
+                    type: https://acme-logistics.example/problems/rule-conflict
+                    title: Another active rule already sends this letter for the same reason.
+                    status: 409
+                    code: RULE_CONFLICT
+                    message: Another active rule already sends this letter for the same reason.
+                    errors:
+                      - field: trigger
+                        code: ACTIVE_RULE_EXISTS
+                        message: Another active rule already uses this letter type and trigger.
+                        meta:
+                          rule_id: 01938f2e-0000-7000-8000-000000000061
+                          rule_name: Licence expires within 30 days
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Activate a rule (refused if another active rule has the same letter type and trigger)
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/{id}/deactivate:
+    post:
+      operationId: LetterRulesController_deactivate
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000061
+                name: Licence expires within 30 days
+                letter_type: licence_expiry_warning
+                trigger: driver_licence_expiry
+                conditions:
+                  all:
+                    - fact: days_until_expiry
+                      op: lte
+                      value: 30
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                cooldown_working_days: 5
+                is_active: false
+                version: 1
+                created_at: 2026-12-13T03:00:00.000Z
+                updated_at: 2026-12-13T03:00:00.000Z
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Deactivate a rule
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/{id}/dry-run:
+    post:
+      operationId: LetterRulesController_dryRun
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                rule_id: 01938f2e-0000-7000-8000-000000000061
+                mode: dry_run
+                run_date: 2026-12-13
+                totals:
+                  evaluated: 2
+                  would_send: 1
+                  sent: 0
+                  skipped_cooldown: 1
+                  not_matched: 0
+                items:
+                  - driver_id: 01938f2e-0000-7000-8000-000000000011
+                    driver_name: Abdul Karim
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000011
+                    decision: would_send
+                    reason: "Matched: licence DK-0123456789 expires on 2026-12-23 (in 10 days)."
+                    facts:
+                      days_until_expiry: 10
+                      is_expired: false
+                      driver_language: bn
+                    language: bn
+                    preview:
+                      subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                      body: |-
+                        প্রিয় আবদুল করিম,
+                        আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                  - driver_id: 01938f2e-0000-7000-8000-000000000012
+                    driver_name: Rahim Uddin
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000012
+                    decision: skipped_cooldown
+                    reason: Matched (licence DK-0987654321 expires on 2026-12-20 (in 7 days)), but the same letter was sent recently; the cool-down ends on 2026-12-15.
+                    facts:
+                      days_until_expiry: 7
+                      is_expired: false
+                      driver_language: en
+                    language: en
+                    cooldown_ends_on: 2026-12-15
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: "Dry-run a saved rule: who would get which letter and why (nothing is saved or sent)"
+      tags:
+        - Letter rules
+  /api/v1/letter-rules/{id}/run:
+    post:
+      operationId: LetterRulesController_run
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                rule_id: 01938f2e-0000-7000-8000-000000000061
+                mode: run
+                run_date: 2026-12-13
+                totals:
+                  evaluated: 2
+                  would_send: 0
+                  sent: 1
+                  skipped_cooldown: 1
+                  not_matched: 0
+                items:
+                  - driver_id: 01938f2e-0000-7000-8000-000000000011
+                    driver_name: Abdul Karim
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000011
+                    decision: would_send
+                    reason: "Matched: licence DK-0123456789 expires on 2026-12-23 (in 10 days)."
+                    facts:
+                      days_until_expiry: 10
+                      is_expired: false
+                      driver_language: bn
+                    language: bn
+                    preview:
+                      subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                      body: |-
+                        প্রিয় আবদুল করিম,
+                        আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                  - driver_id: 01938f2e-0000-7000-8000-000000000012
+                    driver_name: Rahim Uddin
+                    subject_key: licence:01938f2e-0000-7000-8000-000000000012
+                    decision: skipped_cooldown
+                    reason: Matched (licence DK-0987654321 expires on 2026-12-20 (in 7 days)), but the same letter was sent recently; the cool-down ends on 2026-12-15.
+                    facts:
+                      days_until_expiry: 7
+                      is_expired: false
+                      driver_language: en
+                    language: en
+                    cooldown_ends_on: 2026-12-15
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: RULE_NOT_ACTIVE
+          content:
+            application/problem+json:
+              examples:
+                RULE_NOT_ACTIVE:
+                  value:
+                    type: https://acme-logistics.example/problems/rule-not-active
+                    title: Only an active rule can be run.
+                    status: 409
+                    code: RULE_NOT_ACTIVE
+                    message: Only an active rule can be run.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Run an active rule now (each letter once per cool-down)
+      tags:
+        - Letter rules
+  /api/v1/letters:
+    get:
+      operationId: LettersController_list
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: per_page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            example: 20
+            type: number
+        - name: sort
+          required: false
+          in: query
+          description: Field to sort by; prefix with - for descending.
+          schema:
+            example: -created_at
+            type: string
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - queued
+              - sent
+              - failed
+        - name: driver_id
+          required: false
+          in: query
+          schema:
+            format: uuid
+            type: string
+        - name: letter_type
+          required: false
+          in: query
+          schema:
+            example: licence_expiry_warning
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data:
+                  - id: 01938f2e-0000-7000-8000-000000000071
+                    driver_id: 01938f2e-0000-7000-8000-000000000011
+                    rule_id: 01938f2e-0000-7000-8000-000000000061
+                    template_id: 01938f2e-0000-7000-8000-000000000051
+                    template_version: 1
+                    letter_type: licence_expiry_warning
+                    language: bn
+                    subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                    body: |-
+                      প্রিয় আবদুল করিম,
+                      আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                    status: sent
+                    read_at: null
+                    created_at: 2026-12-13T03:00:00.000Z
+                    mail:
+                      status: sent
+                      attempts: 1
+                      next_attempt_at: null
+                      last_error_code: null
+                meta:
+                  page: 1
+                  per_page: 20
+                  total: 1
+                  total_pages: 1
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "422":
+          description: VALIDATION_FAILED
+          content:
+            application/problem+json:
+              examples:
+                VALIDATION_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/validation-failed
+                    title: Some fields need fixing.
+                    status: 422
+                    code: VALIDATION_FAILED
+                    message: Some fields need fixing.
+                    errors:
+                      - field: status
+                        code: NOT_ALLOWED
+                        message: This value is not allowed.
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: List issued letters with their mail state (filter status=failed to see mail that gave up)
+      tags:
+        - Letters
+  /api/v1/letters/{id}:
+    get:
+      operationId: LettersController_get
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000071
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                rule_id: 01938f2e-0000-7000-8000-000000000061
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                template_version: 1
+                letter_type: licence_expiry_warning
+                language: bn
+                subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                body: |-
+                  প্রিয় আবদুল করিম,
+                  আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                status: sent
+                read_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+                mail:
+                  status: sent
+                  attempts: 1
+                  next_attempt_at: null
+                  last_error_code: null
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Get one letter
+      tags:
+        - Letters
+  /api/v1/letters/{id}/print:
+    get:
+      operationId: LettersController_print
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            text/html:
+              example: <!DOCTYPE html><html lang="bn">...<h1>আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ...</h1>...</html>
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Print-ready HTML of the letter in its language, with the Bangla font embedded
+      tags:
+        - Letters
+  /api/v1/letters/{id}/retry:
+    post:
+      operationId: LettersController_retry
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                id: 01938f2e-0000-7000-8000-000000000071
+                driver_id: 01938f2e-0000-7000-8000-000000000011
+                rule_id: 01938f2e-0000-7000-8000-000000000061
+                template_id: 01938f2e-0000-7000-8000-000000000051
+                template_version: 1
+                letter_type: licence_expiry_warning
+                language: bn
+                subject: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে
+                body: |-
+                  প্রিয় আবদুল করিম,
+                  আপনার লাইসেন্স DK-0123456789 এর মেয়াদ ১৩ ডিসেম্বর ২০২৬ তারিখে শেষ হবে।
+                status: queued
+                read_at: null
+                created_at: 2026-12-13T03:00:00.000Z
+                mail:
+                  status: pending
+                  attempts: 0
+                  next_attempt_at: null
+                  last_error_code: null
+        "401":
+          description: UNAUTHENTICATED
+          content:
+            application/problem+json:
+              examples:
+                UNAUTHENTICATED:
+                  value:
+                    type: https://acme-logistics.example/problems/unauthenticated
+                    title: Please sign in again.
+                    status: 401
+                    code: UNAUTHENTICATED
+                    message: Please sign in again.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "403":
+          description: FORBIDDEN
+          content:
+            application/problem+json:
+              examples:
+                FORBIDDEN:
+                  value:
+                    type: https://acme-logistics.example/problems/forbidden
+                    title: You are not allowed to do this.
+                    status: 403
+                    code: FORBIDDEN
+                    message: You are not allowed to do this.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "404":
+          description: NOT_FOUND
+          content:
+            application/problem+json:
+              examples:
+                NOT_FOUND:
+                  value:
+                    type: https://acme-logistics.example/problems/not-found
+                    title: We could not find that.
+                    status: 404
+                    code: NOT_FOUND
+                    message: We could not find that.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+        "409":
+          description: LETTER_NOT_FAILED
+          content:
+            application/problem+json:
+              examples:
+                LETTER_NOT_FAILED:
+                  value:
+                    type: https://acme-logistics.example/problems/letter-not-failed
+                    title: Only a letter whose mail failed can be retried.
+                    status: 409
+                    code: LETTER_NOT_FAILED
+                    message: Only a letter whose mail failed can be retried.
+                    errors: []
+                    request_id: 01938f2e-7c4a-7b9e-9d3f-2a1b4c5d6e7f
+      security:
+        - bearer: []
+      summary: Send a failed letter again (the same letter; no new letter is created)
+      tags:
+        - Letters
+info:
+  title: "Acme Logistics: fleet and HR letters API"
+  description: "Web API (/api/v1) for fleet managers and HR officers, and the versioned mobile API (/api/mobile/v1) for drivers. Errors are application/problem+json with a stable code and a message in English or Bangla (Accept-Language: bn). Dates are Asia/Dhaka calendar dates; timestamps are UTC (ISO 8601 with Z)."
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: manager@dhaka-movers.example
+        password:
+          type: string
+          example: a-long-pass-phrase
+      required:
+        - email
+        - password
+    RefreshDto:
+      type: object
+      properties:
+        refresh_token:
+          type: string
+          example: k3Jd9x...opaque-refresh-token
+      required:
+        - refresh_token
+    CreateDriverDto:
+      type: object
+      properties:
+        full_name:
+          type: string
+          example: Abdul Karim
+          maxLength: 200
+        full_name_bn:
+          type: string
+          example: আবদুল করিম
+          maxLength: 200
+        email:
+          type: string
+          example: abdul.karim@dhaka-movers.example
+        phone:
+          type: string
+          example: "+8801711000001"
+        licence_number:
+          type: string
+          example: DK-0123456789
+          maxLength: 40
+        licence_expires_on:
+          type: string
+          example: 2027-06-30
+          format: date
+        preferred_language:
+          type: string
+          enum:
+            - en
+            - bn
+          default: en
+        password:
+          type: string
+          description: Gives the driver a mobile app sign-in with this email. At least 8 characters, not a common password.
+          example: a-long-pass-phrase
+      required:
+        - full_name
+        - email
+        - phone
+        - licence_number
+        - licence_expires_on
+    UpdateDriverDto:
+      type: object
+      properties:
+        full_name:
+          type: string
+          example: Abdul Karim
+          maxLength: 200
+        full_name_bn:
+          type: string
+          example: আবদুল করিম
+          maxLength: 200
+        email:
+          type: string
+          example: abdul.karim@dhaka-movers.example
+        phone:
+          type: string
+          example: "+8801711000001"
+        licence_number:
+          type: string
+          example: DK-0123456789
+          maxLength: 40
+        licence_expires_on:
+          type: string
+          example: 2027-06-30
+          format: date
+        preferred_language:
+          type: string
+          enum:
+            - en
+            - bn
+          default: en
+    CreateTruckDto:
+      type: object
+      properties:
+        registration_number:
+          type: string
+          example: DHAKA-METRO-TA-11-2345
+          maxLength: 40
+        registration_expires_on:
+          type: string
+          example: 2027-03-31
+          format: date
+        insurance_expires_on:
+          type: string
+          example: 2027-01-15
+          format: date
+        status:
+          type: string
+          enum:
+            - active
+            - retired
+          default: active
+      required:
+        - registration_number
+        - registration_expires_on
+        - insurance_expires_on
+    UpdateTruckDto:
+      type: object
+      properties:
+        registration_number:
+          type: string
+          example: DHAKA-METRO-TA-11-2345
+          maxLength: 40
+        registration_expires_on:
+          type: string
+          example: 2027-03-31
+          format: date
+        insurance_expires_on:
+          type: string
+          example: 2027-01-15
+          format: date
+        status:
+          type: string
+          enum:
+            - active
+            - retired
+          default: active
+    CreateAssignmentDto:
+      type: object
+      properties:
+        driver_id:
+          type: string
+          format: uuid
+          example: 01938f2e-0000-7000-8000-000000000011
+        truck_id:
+          type: string
+          format: uuid
+          example: 01938f2e-0000-7000-8000-000000000021
+        starts_on:
+          type: string
+          format: date
+          example: 2026-12-13
+          description: First day (Dhaka date), today or later
+        ends_on:
+          type: string
+          format: date
+          example: 2026-12-17
+          description: Last day (Dhaka date), inclusive
+      required:
+        - driver_id
+        - truck_id
+        - starts_on
+        - ends_on
+    StartTripDto:
+      type: object
+      properties:
+        origin:
+          type: string
+          example: Chattogram Port
+          maxLength: 200
+        destination:
+          type: string
+          example: Tejgaon, Dhaka
+          maxLength: 200
+      required:
+        - origin
+        - destination
+    CreateLetterTemplateDto:
+      type: object
+      properties:
+        code:
+          type: string
+          example: licence-expiry-warning
+          description: Unique per company
+        letter_type:
+          type: string
+          example: licence_expiry_warning
+        subject_en:
+          type: string
+          example: Your driving licence expires on {{document.expires_on}}
+          maxLength: 200
+        body_en:
+          type: string
+          example: Dear {{driver.full_name}}, your licence expires on {{document.expires_on}}.
+          maxLength: 5000
+        subject_bn:
+          type: string
+          example: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+          maxLength: 200
+        body_bn:
+          type: string
+          example: প্রিয় {{driver.full_name}}, আপনার লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+          maxLength: 5000
+      required:
+        - code
+        - letter_type
+        - subject_en
+        - body_en
+        - subject_bn
+        - body_bn
+    UpdateLetterTemplateDto:
+      type: object
+      properties:
+        letter_type:
+          type: string
+          example: licence_expiry_warning
+        subject_en:
+          type: string
+          example: Your driving licence expires on {{document.expires_on}}
+          maxLength: 200
+        body_en:
+          type: string
+          example: Dear {{driver.full_name}}, your licence expires on {{document.expires_on}}.
+          maxLength: 5000
+        subject_bn:
+          type: string
+          example: আপনার ড্রাইভিং লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে
+          maxLength: 200
+        body_bn:
+          type: string
+          example: প্রিয় {{driver.full_name}}, আপনার লাইসেন্সের মেয়াদ {{document.expires_on}} তারিখে শেষ হবে।
+          maxLength: 5000
+    SampleValuesDto:
+      type: object
+      properties:
+        driver.full_name:
+          type: string
+          example: Abdul Karim
+        driver.licence_number:
+          type: string
+          example: DK-0123456789
+        truck.registration_number:
+          type: string
+          example: DHAKA-METRO-TA-11-2345
+        document.expires_on:
+          type: string
+          example: 2026-12-13
+          description: A YYYY-MM-DD date, formatted per language
+    PreviewTemplateDto:
+      type: object
+      properties:
+        values:
+          $ref: "#/components/schemas/SampleValuesDto"
+    CreateLetterRuleDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Licence expires within 30 days
+          maxLength: 200
+        letter_type:
+          type: string
+          example: licence_expiry_warning
+          description: Must match the template letter type
+        trigger:
+          type: string
+          enum:
+            - driver_licence_expiry
+            - truck_registration_expiry
+            - truck_insurance_expiry
+            - blocked_attempts
+          example: driver_licence_expiry
+        conditions:
+          type: object
+          description: "All conditions must hold. Facts: days_until_expiry, is_expired, driver_language for expiry triggers; blocked_count, driver_language for blocked_attempts. Operators: eq, ne, lt, lte, gt, gte. At most 10."
+          example:
+            all:
+              - fact: days_until_expiry
+                op: lte
+                value: 30
+        template_id:
+          type: string
+          format: uuid
+          example: 01938f2e-0000-7000-8000-000000000051
+        cooldown_working_days:
+          type: number
+          minimum: 1
+          maximum: 60
+          default: 5
+          description: Working days (Sunday to Thursday)
+      required:
+        - name
+        - letter_type
+        - trigger
+        - conditions
+        - template_id
+    UpdateLetterRuleDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Licence expires within 30 days
+          maxLength: 200
+        letter_type:
+          type: string
+          example: licence_expiry_warning
+          description: Must match the template letter type
+        trigger:
+          type: string
+          enum:
+            - driver_licence_expiry
+            - truck_registration_expiry
+            - truck_insurance_expiry
+            - blocked_attempts
+          example: driver_licence_expiry
+        conditions:
+          type: object
+          description: "All conditions must hold. Facts: days_until_expiry, is_expired, driver_language for expiry triggers; blocked_count, driver_language for blocked_attempts. Operators: eq, ne, lt, lte, gt, gte. At most 10."
+          example:
+            all:
+              - fact: days_until_expiry
+                op: lte
+                value: 30
+        template_id:
+          type: string
+          format: uuid
+          example: 01938f2e-0000-7000-8000-000000000051
+        cooldown_working_days:
+          type: number
+          minimum: 1
+          maximum: 60
+          default: 5
+          description: Working days (Sunday to Thursday)

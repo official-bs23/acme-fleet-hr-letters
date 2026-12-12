@@ -10,11 +10,11 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
-    "start:dev": "tsx watch src/main.ts",
+    "start:dev": "npm run build && node dist/main.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node dist/database/migrate.js",
     "db:seed": "node dist/database/seed-cli.js",
-    "openapi:export": "tsx src/openapi/export-cli.ts",
+    "openapi:export": "npm run build && node dist/openapi/export-cli.js",
     "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --coverage",
     "test:unit": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects unit",
     "test:api": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects api",

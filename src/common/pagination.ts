@@ -10,7 +10,7 @@ export class PageQueryDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  page = 1;
+  page: number = 1;
 
   @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20, example: 20 })
   @IsOptional()
@@ -18,7 +18,7 @@ export class PageQueryDto {
   @IsInt()
   @Min(1)
   @Max(100)
-  per_page = 20;
+  per_page: number = 20;
 
   @ApiPropertyOptional({ description: 'Field to sort by; prefix with - for descending.', example: '-created_at' })
   @IsOptional()
