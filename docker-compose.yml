@@ -1,0 +1,40 @@
+# One command: docker compose up --build
+# API on http://localhost:3000 (Swagger UI at /api/docs), Mailpit inbox on http://localhost:8025.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: acme
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U acme -d acme']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mail:
+    image: axllent/mailpit:v1.27
+    ports:
+      - '8025:8025'
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://acme@db:5432/acme
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      SMTP_HOST: mail
+      SMTP_PORT: '1025'
+    ports:
+      - '3000:3000'
+
+volumes:
+  db-data:
