@@ -76,9 +76,9 @@ export function subtractWorkingDays(to: IsoDate, n: number): IsoDate {
 }
 
 export function isIsoDate(value: unknown): value is IsoDate {
-  return (
-    typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && fromUtcMidnight(toUtcMidnight(value)) === value
-  );
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const ms = toUtcMidnight(value);
+  return !Number.isNaN(ms) && fromUtcMidnight(ms) === value;
 }
 
 /** The UTC instant at which a Dhaka calendar date begins (Dhaka has no daylight saving). */
