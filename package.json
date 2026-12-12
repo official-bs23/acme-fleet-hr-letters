@@ -19,7 +19,8 @@
     "test:unit": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects unit",
     "test:api": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --selectProjects api",
     "lint": "eslint . --max-warnings 0 && prettier --check . && tsc --noEmit -p tsconfig.json && jscpd",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "perf": "node scripts/latency-check.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
