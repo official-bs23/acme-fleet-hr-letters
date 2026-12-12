@@ -1,0 +1,9 @@
+dist
+coverage
+node_modules
+drizzle
+_bmad
+.aidlc
+aidlc-docs
+docs
+*.md
