@@ -4,7 +4,7 @@
 - **Project**: Fleet and HR letters (HR module, project-3) for Acme Logistics
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T17:51:37Z
-- **Current Stage**: INCEPTION - Workflow Planning (awaiting approval)
+- **Current Stage**: INCEPTION - Application Design (plan awaiting answers)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -26,12 +26,17 @@
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection
-- [ ] Reverse Engineering (skipped: greenfield)
+- [x] Reverse Engineering (SKIPPED: greenfield)
 - [x] Requirements Analysis (approved 2026-12-11T18:02:13Z)
 - [x] User Stories (approved 2026-12-12T17:09:33Z)
-- [ ] Workflow Planning (execution plan generated; awaiting approval)
-- [ ] Application Design
-- [ ] Units Generation
+- [x] Workflow Planning (approved 2026-12-12T17:10:36Z)
+- [ ] Application Design (in progress: design plan awaiting answers)
+- [x] Units Generation (SKIPPED: one deployable unit, acme-api)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Not started (code starts only after plan and design are approved)
+- [ ] Functional Design (SKIP: rules specified in SRS and 91 acceptance criteria)
+- [ ] NFR Requirements (SKIP: NFRs and stack decided in requirements and SRS)
+- [ ] NFR Design (SKIP: NFR Requirements skipped)
+- [ ] Infrastructure Design (SKIP: local docker compose only)
+- [ ] Code Generation (EXECUTE; starts only after plan and design are approved)
+- [ ] Build and Test (EXECUTE)
