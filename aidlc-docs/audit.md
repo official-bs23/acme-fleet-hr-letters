@@ -201,3 +201,19 @@ From the trainer: 8PM, 13 December. Don't know about the checker's machine!"
 **Context**: INCEPTION - Application Design approval gate (plan and design approval before code).
 
 ---
+
+## Application Design - Approval Response
+**Timestamp**: 2026-12-12T17:14:59Z
+**User Input**: "Chose \"Approve & continue\" on the decision card asking \"Approve the application design and move to code generation?\""
+**AI Response**: "Application design approved; plan and design are approved, so code may start. Application Design marked complete. Starting CONSTRUCTION - Code Generation Part 1 (Planning) for unit acme-api."
+**Context**: INCEPTION complete; CONSTRUCTION - Code Generation planning.
+
+---
+
+## Code Generation - Plan Approval Prompt
+**Timestamp**: 2026-12-12T17:20:00Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Created aidlc-docs/construction/plans/acme-api-code-generation-plan.md: 21 steps covering all 23 stories, from project setup through quality pass. Asked for approval of the entire plan and generation sequence."
+**Context**: CONSTRUCTION - Code Generation Part 1, Step 6.
+
+---
