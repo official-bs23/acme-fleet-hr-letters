@@ -35,10 +35,11 @@ export function flattenValidationErrors(errors: ValidationError[], prefix = ''):
   });
 }
 
+/** Fields a DTO does not declare (such as company_id) are dropped, never trusted. Bad fields answer 422. */
 export function createValidationPipe(): ValidationPipe {
   return new ValidationPipe({
     whitelist: true,
-    forbidNonWhitelisted: true,
+    forbidNonWhitelisted: false,
     transform: true,
     stopAtFirstError: true,
     exceptionFactory: (errors) => validationError(flattenValidationErrors(errors)),
