@@ -1,0 +1,1 @@
+{ "threshold": 5, "path": ["src"], "reporters": ["console"], "ignore": ["**/*.spec.ts"], "minLines": 6 }
