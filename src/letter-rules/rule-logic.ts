@@ -105,12 +105,22 @@ function checkCondition(trigger: Trigger, condition: Condition, index: number): 
   return errors;
 }
 
+function isConditionLike(value: unknown): value is Condition {
+  const candidate = value as Partial<Condition> | null;
+  return !!candidate && typeof candidate === 'object' && typeof candidate.fact === 'string' && 'value' in candidate;
+}
+
 /** Every problem with a rule's conditions, one entry per bad field. Empty means valid. */
 export function validateConditions(trigger: Trigger, conditions: unknown): FieldError[] {
-  if (!validateShape(conditions)) {
-    return (validateShape.errors ?? []).map((error) => ({ field: fieldPath(error), code: shapeErrorCode(error) }));
-  }
-  return (conditions as Conditions).all.flatMap((condition, index) => checkCondition(trigger, condition, index));
+  const shapeErrors: FieldError[] = validateShape(conditions)
+    ? []
+    : (validateShape.errors ?? []).map((error) => ({ field: fieldPath(error), code: shapeErrorCode(error) }));
+  const items = (conditions as Partial<Conditions> | null)?.all;
+  const meaningErrors = (Array.isArray(items) ? items.slice(0, MAX_CONDITIONS) : []).flatMap((condition, index) =>
+    isConditionLike(condition) ? checkCondition(trigger, condition, index) : [],
+  );
+  const reported = new Set(shapeErrors.map((error) => error.field));
+  return [...shapeErrors, ...meaningErrors.filter((error) => !reported.has(error.field))];
 }
 
 function compare(actual: FactValue, op: Operator, expected: FactValue): boolean {
