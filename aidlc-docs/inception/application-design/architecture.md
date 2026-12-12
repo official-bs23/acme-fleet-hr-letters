@@ -10,23 +10,23 @@ flowchart LR
 
     subgraph API["acme-api (NestJS)"]
         direction TB
-        Mobile["Mobile API v1<br/>/api/mobile/v1"]
-        Web["Web API<br/>/api/v1"]
-        Docs["Swagger UI<br/>/api/docs"]
-        Guard["Auth guard, role guard,<br/>tenant context"]
+        Mobile["Mobile API v1, /api/mobile/v1"]
+        Web["Web API, /api/v1"]
+        Docs["Swagger UI, /api/docs"]
+        Guard["Auth guard, role guard,, tenant context"]
         Idem["Idempotency interceptor"]
-        Fleet["Drivers, trucks,<br/>assignments, trips"]
+        Fleet["Drivers, trucks,, assignments, trips"]
         Comp["Compliance"]
-        Letters["Templates, rules,<br/>letters, dry run"]
-        Sched["Rule scheduler<br/>09:00 Asia/Dhaka, Sun to Thu"]
-        Worker["Mail outbox worker<br/>every 30 s, backoff retries"]
-        Common["Common: clock, working days,<br/>errors, i18n, logging"]
+        Letters["Templates, rules,, letters, dry run"]
+        Sched["Rule scheduler, 09:00 Asia/Dhaka, Sun to Thu"]
+        Worker["Mail outbox worker, every 30 s, backoff retries"]
+        Common["Common: clock, working days,, errors, i18n, logging"]
     end
 
     DB[("PostgreSQL")]
-    SMTP["SMTP server<br/>(Mailpit locally)"]
+    SMTP["SMTP server, (Mailpit locally)"]
 
-    Phone -->|"HTTPS JSON, bearer token,<br/>Idempotency-Key"| Mobile
+    Phone -->|"HTTPS JSON, bearer token,, Idempotency-Key"| Mobile
     Staff -->|"HTTPS JSON, bearer token"| Web
     Browser -->|"GET letter print view"| Web
     Mobile --> Idem

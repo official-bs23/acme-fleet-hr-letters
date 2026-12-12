@@ -15,23 +15,23 @@ flowchart LR
 
     subgraph API["acme-api (NestJS)"]
         direction TB
-        Mobile["Mobile API v1<br/>/api/mobile/v1"]
-        Web["Web API<br/>/api/v1"]
-        Docs["Swagger UI<br/>/api/docs"]
-        Guard["Auth guard, role guard,<br/>tenant context"]
+        Mobile["Mobile API v1, /api/mobile/v1"]
+        Web["Web API, /api/v1"]
+        Docs["Swagger UI, /api/docs"]
+        Guard["Auth guard, role guard,, tenant context"]
         Idem["Idempotency interceptor"]
-        Fleet["Drivers, trucks,<br/>assignments, trips"]
+        Fleet["Drivers, trucks,, assignments, trips"]
         Comp["Compliance"]
-        Letters["Templates, rules,<br/>letters, dry run"]
-        Sched["Rule scheduler<br/>09:00 Asia/Dhaka, Sun to Thu"]
-        Worker["Mail outbox worker<br/>every 30 s, backoff retries"]
-        Common["Common: clock, working days,<br/>errors, i18n, logging"]
+        Letters["Templates, rules,, letters, dry run"]
+        Sched["Rule scheduler, 09:00 Asia/Dhaka, Sun to Thu"]
+        Worker["Mail outbox worker, every 30 s, backoff retries"]
+        Common["Common: clock, working days,, errors, i18n, logging"]
     end
 
     DB[("PostgreSQL")]
-    SMTP["SMTP server<br/>(Mailpit locally)"]
+    SMTP["SMTP server, (Mailpit locally)"]
 
-    Phone -->|"HTTPS JSON, bearer token,<br/>Idempotency-Key"| Mobile
+    Phone -->|"HTTPS JSON, bearer token,, Idempotency-Key"| Mobile
     Staff -->|"HTTPS JSON, bearer token"| Web
     Browser -->|"GET letter print view"| Web
     Mobile --> Idem
@@ -123,10 +123,10 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 |---|---|---|
 | `AssignmentsService.create(ctx, dto)` | `CreateAssignmentDto` | `Assignment` |
 | `AssignmentsService.cancel(ctx, id)` | `string` | `Assignment` |
-| `AssignmentsService.list(ctx, query)` | `ListAssignmentsQuery` | `Page<Assignment>` |
+| `AssignmentsService.list(ctx, query)` | `ListAssignmentsQuery` | `paged Assignment list` |
 | `TripsService.start(ctx, dto)` | `StartTripDto` | `Trip` |
 | `TripsService.complete(ctx, tripId)` | `string` | `Trip` |
-| `TripsService.list(ctx, query)` | `ListTripsQuery` | `Page<Trip>` |
+| `TripsService.list(ctx, query)` | `ListTripsQuery` | `paged Trip list` |
 | `MobileService.home(ctx)` | none | `HomeScreen` |
 
 ### idempotency
@@ -141,7 +141,7 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 | Method | Input | Output |
 |---|---|---|
 | `validateTemplate(template)` (pure) | `TemplateInput` | `FieldError[]` |
-| `renderTemplate(text, values)` (pure) | `string, Record<Placeholder, string>` | `string` |
+| `renderTemplate(text, values)` (pure) | `string, placeholder-to-string map` | `string` |
 | `formatLetterDate(date, language)` (pure) | `IsoDate, Language` | `string` |
 | `LetterTemplatesService.create / update / preview(ctx, ...)` | DTOs | `LetterTemplate` / `Preview` |
 
@@ -161,7 +161,7 @@ Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, dr
 
 | Method | Input | Output |
 |---|---|---|
-| `LettersService.list / get / markRead / retry(ctx, ...)` | ids, query | `Letter` / `Page<Letter>` |
+| `LettersService.list / get / markRead / retry(ctx, ...)` | ids, query | `Letter` / `paged Letter list` |
 | `LettersService.printHtml(ctx, id)` | `string` | `string` (HTML) |
 | `nextAttemptAt(attempts, now)` (pure) | `number, Date` | `Date \| null` |
 | `MailOutboxWorker.processDue()` | none | `{ sent, failed, retried }` |
@@ -237,10 +237,10 @@ No cycles: pure rule files depend only on `common` types. `mobile` only composes
 
 ```mermaid
 flowchart LR
-    Req["Request"] --> Ctrl["Controller<br/>validate DTO"]
-    Ctrl --> Svc["Service<br/>with caller context"]
-    Svc --> Rules["Pure rules<br/>compliance, working days,<br/>conditions, render"]
-    Svc --> Repo["Tenant repository<br/>adds company_id"]
+    Req["Request"] --> Ctrl["Controller, validate DTO"]
+    Ctrl --> Svc["Service, with caller context"]
+    Svc --> Rules["Pure rules, compliance, working days,, conditions, render"]
+    Svc --> Repo["Tenant repository, adds company_id"]
     Repo --> DB[("PostgreSQL")]
     Svc --> Outbox["Outbox row"]
     Outbox --> DB
