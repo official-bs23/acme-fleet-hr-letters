@@ -45,13 +45,13 @@ BMAD agent: Dev
 
 ### Container stack
 
-- **Docker Compose:** the Dockerfile, `.dockerignore` and `docker-compose.yml` are in place, but the stack could not be started in the build environment because the image registries refused the downloads (rate limit). It should be run once with `docker compose up --build` on a machine with Docker.
+- **Docker Compose:** `docker compose up --build` was run on the user's Mac on 2026-12-13: the database, Mailpit and API started, migrations and seed data ran, and a demo fleet manager signed in with `POST /api/v1/auth/login`. (The build environment could not pull images because of registry rate limits, so this check was done on the user's machine.)
 
 ## Overall status
 
 - **Build:** success
 - **All tests:** pass
-- **Ready for submission:** yes, after the one Docker Compose run above
+- **Ready for submission:** yes
 
 ## Next steps
 

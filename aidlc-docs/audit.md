@@ -281,3 +281,11 @@ From the trainer: 8PM, 13 December. Don't know about the checker's machine!"
 **Context**: CONSTRUCTION complete.
 
 ---
+
+## Build and Test - Docker Compose Check
+**Timestamp**: 2026-12-13T07:45:54Z
+**User Input**: "(login response pasted after running docker compose up --build on the user's machine; access_token returned for manager@dhaka-movers.example; tokens not recorded here)"
+**AI Response**: "Docker Compose start confirmed on the user's machine. Updated build-and-test-summary.md."
+**Context**: CONSTRUCTION - Build and Test, follow-up check.
+
+---
