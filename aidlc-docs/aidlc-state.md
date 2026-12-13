@@ -4,7 +4,7 @@
 - **Project**: Fleet and HR letters (HR module, project-3) for Acme Logistics
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-11T17:51:37Z
-- **Current Stage**: CONSTRUCTION - Build and Test complete, awaiting approval (acme-api)
+- **Current Stage**: CONSTRUCTION complete; OPERATIONS is a placeholder (acme-api)
 
 ## Workspace State
 - **Existing Code**: No (only the starter, AI-DLC rules in `.aidlc/` and BMAD tooling in `_bmad/`)
@@ -39,4 +39,7 @@
 - [ ] NFR Design (SKIP: NFR Requirements skipped)
 - [ ] Infrastructure Design (SKIP: local docker compose only)
 - [x] Code Generation (plan approved 2026-12-12T17:17:17Z; code approved 2026-12-13T07:04:29Z; summary in construction/acme-api/code/code-summary.md)
-- [ ] Build and Test (instructions and summary in construction/build-and-test/, awaiting approval)
+- [x] Build and Test (approved 2026-12-13T07:18:28Z; instructions and summary in construction/build-and-test/)
+
+### 🟡 OPERATIONS PHASE
+- [ ] Operations (PLACEHOLDER: no deployment in scope)
