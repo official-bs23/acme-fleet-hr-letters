@@ -6,7 +6,7 @@ Fill this in, commit it, and send your repo link to the trainer. The trainer cop
 
 | | |
 |---|---|
-| Name | Sazzad |
+| Name | Sazzad Hossain |
 | Repo | https://github.com/official-bs23/acme-fleet-hr-letters (public) |
 | Project | project-3 |
 | Track | code |
@@ -17,7 +17,7 @@ Fill this in, commit it, and send your repo link to the trainer. The trainer cop
 Keep two spaces of indentation. Use `stack` for one app at the repo root, or `parts` for apps in folders.
 
 ```yaml
-  - name: Sazzad
+  - name: Sazzad Hossain
     repo: official-bs23/acme-fleet-hr-letters
     project: project-3
     track: code
