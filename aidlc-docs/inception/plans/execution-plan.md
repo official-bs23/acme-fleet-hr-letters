@@ -71,33 +71,35 @@ Text alternative: Workspace Detection, Requirements Analysis and User Stories ar
 
 ## Phases to Execute
 
+Status: every stage below is finished (completed or skipped as planned); `aidlc-docs/aidlc-state.md` has the approval times. The diagram and its text alternative above show the plan as it stood at Workflow Planning.
+
 ### INCEPTION PHASE
 - [x] Workspace Detection (COMPLETED)
 - [x] Reverse Engineering (SKIPPED: greenfield)
 - [x] Requirements Analysis (COMPLETED)
 - [x] User Stories (COMPLETED)
-- [x] Execution Plan (IN PROGRESS)
-- [ ] Application Design - EXECUTE
+- [x] Execution Plan (COMPLETED)
+- [x] Application Design - EXECUTE (COMPLETED)
   - **Rationale**: 12 new modules with responsibilities, methods and dependencies to define; the module rules also require the architecture diagram and the ERD in `inception/application-design/` before code.
-- [ ] Units Generation - SKIP
+- [x] Units Generation - SKIP (SKIPPED)
   - **Rationale**: One deployable service (`acme-api`) built as one unit; modules are organised inside it by Application Design.
 
 ### CONSTRUCTION PHASE
-- [ ] Functional Design - SKIP
+- [x] Functional Design - SKIP (SKIPPED)
   - **Rationale**: Business rules are already specified to test level: SRS requirements SRS-F01 to SRS-F21, decisions D1 to D14, and 91 acceptance criteria with passing and failing values.
-- [ ] NFR Requirements - SKIP
+- [x] NFR Requirements - SKIP (SKIPPED)
   - **Rationale**: Tech stack and NFRs are already decided and recorded (requirements NFR-1 to NFR-11, SRS-N01 to SRS-N09, security and access control).
-- [ ] NFR Design - SKIP
+- [x] NFR Design - SKIP (SKIPPED)
   - **Rationale**: NFR Requirements is skipped; NFR patterns (idempotency store, transactional outbox, tenant-scoped data access, redacted logging) are placed by Application Design.
-- [ ] Infrastructure Design - SKIP
+- [x] Infrastructure Design - SKIP (SKIPPED)
   - **Rationale**: No cloud deployment; local run with docker compose (API, PostgreSQL, Mailpit) is produced in Code Generation.
-- [ ] Code Generation - EXECUTE (ALWAYS)
+- [x] Code Generation - EXECUTE (ALWAYS) (COMPLETED)
   - **Rationale**: Implementation planning and code generation needed.
-- [ ] Build and Test - EXECUTE (ALWAYS)
+- [x] Build and Test - EXECUTE (ALWAYS) (COMPLETED)
   - **Rationale**: Build, test, and verification needed.
 
 ### OPERATIONS PHASE
-- [ ] Operations - PLACEHOLDER
+- [x] Operations - PLACEHOLDER (not in scope: no deployment)
   - **Rationale**: Future deployment and monitoring workflows.
 
 ## Estimated Timeline

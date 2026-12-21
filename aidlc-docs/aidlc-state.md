@@ -34,12 +34,12 @@
 - [x] Units Generation (SKIPPED: one deployable unit, acme-api)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design (SKIP: rules specified in SRS and 91 acceptance criteria)
-- [ ] NFR Requirements (SKIP: NFRs and stack decided in requirements and SRS)
-- [ ] NFR Design (SKIP: NFR Requirements skipped)
-- [ ] Infrastructure Design (SKIP: local docker compose only)
+- [x] Functional Design (SKIPPED: rules specified in SRS and 91 acceptance criteria)
+- [x] NFR Requirements (SKIPPED: NFRs and stack decided in requirements and SRS)
+- [x] NFR Design (SKIPPED: NFR Requirements skipped)
+- [x] Infrastructure Design (SKIPPED: local docker compose only)
 - [x] Code Generation (plan approved 2026-12-12T17:17:17Z; code approved 2026-12-13T07:04:29Z; summary in construction/acme-api/code/code-summary.md)
 - [x] Build and Test (approved 2026-12-13T07:18:28Z; instructions and summary in construction/build-and-test/)
 
 ### 🟡 OPERATIONS PHASE
-- [ ] Operations (PLACEHOLDER: no deployment in scope)
+- [x] Operations (PLACEHOLDER: no deployment in scope)
