@@ -12,9 +12,26 @@ export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
         'Dates are Asia/Dhaka calendar dates; timestamps are UTC (ISO 8601 with Z).',
     )
     .setVersion('1.0.0')
+    .addServer('/', 'The server that serves this document')
     .addBearerAuth()
     .build();
-  return SwaggerModule.createDocument(app, config, {
+  const document = SwaggerModule.createDocument(app, config, {
     operationIdFactory: (controller, method) => `${controller}_${method}`,
   });
+  document.info.license = {
+    name: 'UNLICENSED: private, all rights reserved',
+    url: 'https://github.com/official-bs23/acme-fleet-hr-letters',
+  };
+  markPublicOperations(document);
+  return document;
+}
+
+/** Public operations (sign-in, token refresh) get an explicit empty security list, so linters see them as open. */
+function markPublicOperations(document: OpenAPIObject): void {
+  for (const item of Object.values(document.paths)) {
+    for (const method of ['get', 'post', 'put', 'patch', 'delete'] as const) {
+      const operation = item[method];
+      if (operation && !operation.security) operation.security = [];
+    }
+  }
 }

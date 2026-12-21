@@ -74,6 +74,7 @@ paths:
       summary: Sign in with email and password
       tags:
         - Auth
+      security: []
   /api/v1/auth/refresh:
     post:
       operationId: AuthController_refresh
@@ -133,6 +134,7 @@ paths:
       summary: Swap a refresh token for a new token pair (the old one stops working)
       tags:
         - Auth
+      security: []
   /api/v1/auth/logout:
     post:
       operationId: AuthController_logout
@@ -4379,8 +4381,13 @@ info:
   description: "Web API (/api/v1) for fleet managers and HR officers, and the versioned mobile API (/api/mobile/v1) for drivers. Errors are application/problem+json with a stable code and a message in English or Bangla (Accept-Language: bn). Dates are Asia/Dhaka calendar dates; timestamps are UTC (ISO 8601 with Z)."
   version: 1.0.0
   contact: {}
+  license:
+    name: "UNLICENSED: private, all rights reserved"
+    url: https://github.com/official-bs23/acme-fleet-hr-letters
 tags: []
-servers: []
+servers:
+  - url: /
+    description: The server that serves this document
 components:
   securitySchemes:
     bearer:
