@@ -33,4 +33,4 @@ This plan is the single source of truth for Code Generation. Unit: `acme-api` (s
 - [x] Step 18: OpenAPI: decorators with examples, Swagger UI, export to `docs/api/openapi.yaml`, sync test (B4, F4)
 - [x] Step 19: Deployment artifacts: multi-stage `Dockerfile`, `.dockerignore` (.git, .env, node_modules), `docker-compose.yml` (api, db, mail) that migrates and seeds
 - [x] Step 20: Documentation: `README.md` (Setup, Usage, Test with exact commands), `SUBMISSION.md`, code summary in `aidlc-docs/construction/acme-api/code/code-summary.md`
-- [ ] Step 21: Quality pass: lint 0 errors and 0 warnings, coverage 80% or more, duplication under 5%, `npm audit` clean, secret scan of the full history
+- [x] Step 21: Quality pass: lint 0 errors and 0 warnings, coverage 80% or more, duplication under 5%, `npm audit` clean, secret scan of the full history
