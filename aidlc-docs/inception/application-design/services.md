@@ -1,5 +1,7 @@
 # Services
 
+BMAD agent: Architect
+
 Services orchestrate pure rules, repositories and transactions. Controllers stay thin: validate input, pass the caller context, map the result.
 
 | Service | Responsibility | Orchestration |
