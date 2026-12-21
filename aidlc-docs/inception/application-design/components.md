@@ -1,5 +1,7 @@
 # Components
 
+BMAD agent: Architect
+
 Each component is a NestJS module in `src/`. Pure business rules live in `*.rules.ts` files with no framework or database imports.
 
 | Component | Purpose | Responsibilities | Interfaces |

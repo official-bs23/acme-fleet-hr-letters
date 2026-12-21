@@ -6,11 +6,16 @@ Stack: NestJS 11 (TypeScript, Node 22), PostgreSQL 16 with Drizzle ORM migration
 
 ## Setup
 
-Requirements: Docker with Docker Compose, or Node.js 22 for running tests without Docker.
+Requirements: Docker with Docker Compose 2.24 or later, or Node.js 22 for running tests without Docker.
 
 ```bash
 git clone https://github.com/official-bs23/acme-fleet-hr-letters.git
 cd acme-fleet-hr-letters
+```
+
+No `.env` file is needed to try the app: Docker Compose falls back to the local-only values in `.env.example`. To change them (do this for anything beyond a local demo), copy the file and edit it:
+
+```bash
 cp .env.example .env
 # Edit .env: set POSTGRES_PASSWORD, JWT_SECRET (16+ characters) and SEED_USER_PASSWORD (8+ characters).
 ```
@@ -29,7 +34,7 @@ This starts PostgreSQL, Mailpit (a local mail inbox) and the API. The API applie
 - Swagger UI with examples: http://localhost:3000/api/docs
 - Mail inbox (letters sent to drivers): http://localhost:8025
 
-Sign in with `POST /api/v1/auth/login` using the password you set in `SEED_USER_PASSWORD` and one of the demo accounts:
+Sign in with `POST /api/v1/auth/login` using the password in `SEED_USER_PASSWORD` (`change-me` unless you set your own in `.env`) and one of the demo accounts:
 
 | Role | Email |
 |---|---|

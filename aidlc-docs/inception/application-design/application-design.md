@@ -1,5 +1,7 @@
 # Application design
 
+BMAD agent: Architect
+
 Consolidated view of the application design for acme-api (project-3). Sections below are copied from the individual design documents in this folder.
 
 

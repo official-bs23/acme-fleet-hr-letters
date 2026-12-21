@@ -1,5 +1,7 @@
 # Architecture
 
+BMAD agent: Architect
+
 The system is one NestJS service, `acme-api`, with a PostgreSQL database and an SMTP mail server. Drivers' phones call the mobile API; staff tools call the web API. A scheduler inside the service runs the letter rules, and an outbox worker sends mail with retries.
 
 ```mermaid

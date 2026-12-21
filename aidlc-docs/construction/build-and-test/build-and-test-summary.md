@@ -38,7 +38,7 @@ BMAD agent: Dev
 - **Lint:** 0 errors, 0 warnings, no rule disabled
 - **Complexity:** at most 15 per function (enforced by the lint rule)
 - **Duplication:** 1.17% (jscpd, limit 5%)
-- **Dependency audit:** `npm audit --audit-level=high` passes; production dependencies have 0 known vulnerabilities
+- **Dependency audit:** `npm audit` reports 0 vulnerabilities in all dependencies, dev tools included (2026-12-21: `overrides` in package.json pin patched glob, minimatch and esbuild versions)
 - **Secrets:** no `.env` file or real secret in the repository; `.env.example` holds placeholders only
 - **Errors:** responses never carry a stack trace; unknown routes and bad input give problem responses (401, 403, 404, 409, 422)
 - **Status:** pass
@@ -46,6 +46,7 @@ BMAD agent: Dev
 ### Container stack
 
 - **Docker Compose:** `docker compose up --build` was run on the user's Mac on 2026-12-13: the database, Mailpit and API started, migrations and seed data ran, and a demo fleet manager signed in with `POST /api/v1/auth/login`. (The build environment could not pull images because of registry rate limits, so this check was done on the user's machine.)
+- **Fresh clone without `.env` (2026-12-21):** `docker compose config` resolves with no `.env` file, using the local-only defaults from `.env.example`. The start command the container runs (migrations, seed data, API) was run against PostgreSQL 16 with exactly those values, and the demo fleet manager signed in. Image pulls were rate limited again, so the full `docker compose up` on a machine without `.env` is still to be repeated on the user's machine.
 
 ## Overall status
 

@@ -289,3 +289,11 @@ From the trainer: 8PM, 13 December. Don't know about the checker's machine!"
 **Context**: CONSTRUCTION - Build and Test, follow-up check.
 
 ---
+
+## Post-submission review - Trainer's Common Mistakes
+**Timestamp**: 2026-12-21T12:15:00Z
+**User Input**: "Fix them, and remember the rules along with the previous rules, as we have more assignments to submit!"
+**AI Response**: "Checked the repository against the trainer's list of common mistakes on a fresh clone: install, 140 tests with coverage, lint, typed commits, no AI co-author lines, no secrets and no course material all pass. Fixed the five gaps found: docker compose now starts without a .env file (local-only defaults from .env.example); the OpenAPI file now passes Redocly's recommended lint (server, license, explicit empty security on sign-in and token refresh); application design documents carry a BMAD agent line; finished and skipped stages are ticked in the execution plan and state; dev-tool advisories cleared with package.json overrides so npm audit reports 0 vulnerabilities. Code generation plan step 21 ticked."
+**Context**: CONSTRUCTION complete - follow-up fixes after the trainer's review, made after the 2026-12-13 deadline.
+
+---

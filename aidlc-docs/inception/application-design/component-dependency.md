@@ -1,5 +1,7 @@
 # Component dependencies
 
+BMAD agent: Architect
+
 ## Dependency matrix
 
 Rows depend on columns ("x").

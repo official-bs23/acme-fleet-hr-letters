@@ -1,5 +1,7 @@
 # Data model (ERD)
 
+BMAD agent: Architect
+
 All tables use a UUID v7 primary key `id` and `created_at` and `updated_at` timestamps in UTC. Every table except `companies` carries `company_id`, so each record belongs to exactly one client company.
 
 ```mermaid

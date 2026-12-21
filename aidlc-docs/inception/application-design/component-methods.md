@@ -1,5 +1,7 @@
 # Component methods
 
+BMAD agent: Architect
+
 Signatures in TypeScript. `ctx: CallerContext` is `{ companyId, userId, role, driverId?, language }` from the token. Detailed rules are in the SRS and the acceptance criteria.
 
 ## common
